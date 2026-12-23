@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071826">
+<title>Watch The Snow Queen · Northern Lights</title>
+<meta property="og:title" content="Watch The Snow Queen · Northern Lights">
+<meta property="og:image" content="https://gokayfem.github.io/the-snow-queen/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:story;src:url(../assets/story.ttf)}
+*{box-sizing:border-box}
+:root{color-scheme:dark}
+body{margin:0;min-height:100dvh;color:#fff0d5;background:radial-gradient(ellipse at top,#183d52,#071826 72%);font:19px story,Georgia,serif}
+header,nav,footer{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between;margin:auto;max-width:1420px;padding:15px 5%;border-bottom:1px solid #ebce8733}
+a{color:#efcb87;text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid #ebc888;outline-offset:4px}
+header span{letter-spacing:.19em;font-size:13px;text-transform:uppercase}
+main{text-align:center;padding:0 12px 24px}
+h1{font-weight:400;font-size:clamp(34px,5.2dvh,58px);line-height:1;margin:2.2dvh 0}
+nav a,select{font:17px story;color:#faebca;border:1px solid #ebce8754;background:#092232;border-radius:28px;padding:9px 18px}
+nav a[aria-current]{background:#efcb87;color:#241e19}
+video{display:block;background:#030e18;width:min(96vw,121dvh);aspect-ratio:16/9;margin:2dvh auto;border:1px solid #c99c597d;border-radius:10px;box-shadow:0 12px 50px #040e1980}
+video.portrait{width:min(94vw,38dvh);aspect-ratio:9/16}
+footer{font-size:17px;gap:12px 20px}
+select{max-width:min(245px,85vw)}
+@media(max-width:600px){header span{display:none}nav{gap:7px}nav a{font-size:16px;padding:9px 13px}h1{margin:3dvh 0}footer{margin-top:22px}}
+@media(max-height:550px){h1,header span{display:none}nav{margin-top:10px}header{padding:4px 3%}}
+</style>
+</head>
+<body>
+<header><a href="../">← Open the book</a><span>✧ &nbsp; Northern Lights Edition &nbsp; ✧</span><a href="../atelier/">Atelier ↗</a></header>
+<main><h1>The Snow Queen</h1>
+<nav aria-label="Choose video"><a id="film" href="#film">Full film · 8 min</a><a id="trailer" href="#trailer">Trailer · 24 sec</a></nav>
+<video id="screen" controls playsinline preload="metadata"></video>
+<footer>
+<select aria-label="Jump to a chapter" id="chapter"></select>
+<a id="scene" href="../#1">Explore this scene ↗</a>
+<a id="save" download>Download MP4</a>
+</footer>
+<noscript><a href="film.mp4">Full film</a> · <a href="trailer.mp4">Trailer</a></noscript>
+</main>
+<script type="module">
+import {story} from '../source/src/story.js'
+const el=id=>document.getElementById(id),video=el('screen'),chapter=el('chapter')
+story.forEach(({title},i)=>chapter.add(new Option((i+1)+' · '+title,i)))
+function syncPage(){
+  if(chapter.hidden)return
+  const i=Math.min(story.length-1,Math.floor(video.currentTime/12))
+  chapter.value=i;el('scene').href='../#'+(i+1)
+}
+video.ontimeupdate=syncPage
+chapter.onchange=()=>{video.currentTime=12*Number(chapter.value);syncPage()}
+function select(){
+  const portrait=location.hash==='#trailer',id=portrait?'trailer':'film'
+  video.pause()
+  el('film').removeAttribute('aria-current');el('trailer').removeAttribute('aria-current')
+  el(id).setAttribute('aria-current','true')
+  chapter.hidden=el('scene').hidden=portrait
+  video.replaceChildren()
+  video.classList.toggle('portrait',portrait)
+  video.poster=portrait?'portrait.jpg':'../cover.jpg'
+  video.src=el('save').href=id+'.mp4'
+  el('save').download='The-Snow-Queen-'+id+'.mp4'
+  if(!portrait){
+    const t=document.createElement('track')
+    Object.assign(t,{kind:'subtitles',label:'English',srclang:'en',src:'english.vtt'})
+    video.append(t)
+  }
+  video.load();syncPage()
+}
+window.addEventListener('hashchange',select)
+select()
+</script></body></html>

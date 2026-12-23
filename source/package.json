@@ -1,0 +1,26 @@
+{
+ "name": "the-snow-queen",
+ "version": "1.0.0",
+ "private": true,
+ "type": "module",
+ "scripts": {
+  "build": "node build.cjs",
+  "verify": "node tools/ui.cjs && node tools/plates.cjs && node tools/continuity.cjs && node tools/book.cjs && node tools/transport.cjs && node tools/solo.cjs && node tools/read.cjs",
+  "preview:film": "PROOF=1 node tools/show.cjs",
+  "render": "node tools/show.cjs",
+  "reel": "node tools/show.cjs --reel",
+  "web": "node build.cjs web",
+  "vertical": "node tools/vertical.cjs",
+  "postcards": "node tools/northern.cjs",
+  "test": "npm run build && npm run verify && npm run postcards && npm run web && node tools/web.cjs",
+  "pages": "npm run web && node tools/pages-build.cjs"
+ },
+ "dependencies": {
+  "mp4-muxer": "^5.2.2",
+  "three": "0.187.0"
+ },
+ "devDependencies": {
+  "esbuild": "0.28.2",
+  "playwright-core": "1.66.1"
+ }
+}

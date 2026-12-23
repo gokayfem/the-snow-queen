@@ -1,0 +1,8 @@
+.DS_Store
+._*
+node_modules/
+source/output/
+source/web/
+source/checks/
+source/film/
+__pycache__/

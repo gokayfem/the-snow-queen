@@ -1,0 +1,69 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>The Snow Queen · The Painted Atelier</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+/*fonts*/
+*{box-sizing:border-box}
+:root{--paper:#f5eada;--carmine:#8e2c1e;--ink:#442838;--edge:#bc915f80}
+html,body{height:100%;margin:0;background:var(--paper);font:18px story;color:var(--ink)}
+body{display:flex;flex-direction:column;align-items:center;overflow:hidden}
+header,nav,main{display:flex;align-items:center;justify-content:center}
+header,nav{flex-wrap:wrap;gap:6px;width:100%;padding:10px 16px}
+header{justify-content:space-between;border-bottom:1px solid var(--edge)}
+nav{border-top:1px solid var(--edge);padding:14px 12px 18px}main{flex:1;min-height:0;width:100%}
+canvas{height:auto;max-height:100%;width:auto;max-width:100%;object-fit:contain;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}
+button,a{color:var(--carmine);background:none;font:18px story;cursor:pointer;border:1px solid var(--edge);border-radius:3px;text-decoration:none;padding:6px 15px;min-height:36px}
+header button,header a{border-color:transparent}header div{display:flex;align-items:center;gap:8px}header small{font:16px italic}
+button:hover,a:hover,button[aria-pressed=true],button.active{color:var(--paper);background:var(--carmine)}
+input{accent-color:var(--carmine);width:125px} #loading{position:absolute;inset:0;background:var(--paper);text-align:center;padding-top:36vh;font:36px cover;color:var(--carmine)}
+dialog{background:var(--paper);color:var(--ink);width:min(1240px,95%);max-height:91dvh;overflow:auto;border:1px solid var(--edge);padding:0 30px 38px}
+dialog::backdrop{background:#35172695}
+aside{position:sticky;top:0;background:var(--paper);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--edge);z-index:5}
+h1,h2{font:32px story;font-weight:normal;color:var(--carmine);margin:18px 0}
+h2{font:24px italic}
+section{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:8px}
+section button{width:100%;padding:10px 4px 7px;display:flex;align-items:center;flex-direction:column;font:17px/1.06 story;gap:9px;min-height:186px}
+section button canvas{height:125px;width:100%;pointer-events:none}
+@media(max-width:780px),(max-height:620px){header,nav{padding:7px 3px;gap:3px}button,a{font:16px story;padding:6px 8px;min-height:32px}header div{gap:0}input{width:88px}dialog{padding:0 14px 20px}section{grid-template-columns:repeat(auto-fill,minmax(106px,1fr))}section button{font-size:15px}}
+@media(max-width:460px){header small{display:none}header button,header a{font-size:16px}nav{padding-bottom:16px}}
+
+:root{--night:#0c2535;--cream:#f8edce;--gold:#f1cc85}
+body{height:100dvh;background:radial-gradient(ellipse,#f8f0e2,#f1e5d3)}
+main{overflow:hidden}
+header,nav{background:var(--night);color:var(--cream);border-color:#bd9255}
+nav{gap:12px;padding:13px 10px max(15px,env(safe-area-inset-bottom))}
+nav div{display:flex;align-items:center;justify-content:center;gap:0;padding:2px;border:1px solid #efca8144;border-radius:30px}
+button,a,select{transition:background .25s,color .25s}
+nav button,header button,header a,select{color:var(--cream);font:17px story;border:none;border-radius:21px;min-height:38px;padding:0 13px}
+select{background:var(--night);width:154px;color:var(--gold);cursor:pointer}
+nav button[aria-pressed=true],nav button:hover,header button:hover,header a:hover{background:#294b61;color:#ffe0a4}
+nav button:disabled{opacity:.46;cursor:default}
+:focus-visible{outline:2px solid #c79234;outline-offset:1px}
+header small{font:17px story;letter-spacing:.05em}
+header a{display:inline-flex;align-items:center}
+header div{position:absolute;left:50%;transform:translateX(-50%)}
+#act,#gesture.perform{background:#eed091;color:#261d14}
+#act[aria-pressed=true]{background:#315064;color:#ffe1a2}
+#time{width:102px;accent-color:var(--gold);cursor:ew-resize;touch-action:none}
+#run{font:13px sans-serif;color:var(--gold);min-width:36px}
+#speed{font-variant-numeric:tabular-nums}
+#drawer{border-radius:18px;scrollbar-width:thin;overscroll-behavior:contain}
+#drawer::backdrop{background:#061421ac;backdrop-filter:blur(10px)}
+#drawer button{border-radius:9px}
+@media(max-width:780px),(max-height:630px){
+ header,nav{padding:6px 2px;gap:4px}nav button,header a,header button,select{padding:0 8px;font-size:16px;min-height:31px}
+ select{width:120px}#time{width:71px}
+}
+@media(max-width:600px){
+ nav{padding:7px 3px max(10px,env(safe-area-inset-bottom))}
+ nav div{width:min(99%,410px);justify-content:space-evenly}
+ nav button{min-height:37px}
+ #perform{flex-wrap:wrap}
+ #time{width:52px}select{width:88px}#perform button{padding:0 6px}#run{min-width:28px}
+ header small{display:block;font-size:14px}header div{position:static;transform:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none}}
+</style></head><body>
+<header><button id="index">All 43 plates</button><div><button id="prev" aria-label="Previous">←</button><small id="count"></small><button id="next" aria-label="Next">→</button></div><a id="sceneLink" href="The-Snow-Queen.html">See in book ↗</a></header>
+<main><canvas id="app" aria-label="Drag to rotate the painted model"></canvas></main>
+<nav>
+<div><button id="sheet">Four views</button><button id="front">Front</button><button id="profile">Profile</button><button id="back">Back</button><button id="turn">Turn</button></div><div><button id="zoom">Detail</button><button id="clay">Plaster</button><button id="compare" aria-pressed="true">Compare</button><button id="gesture">Motion</button></div><div id="perform"><select id="clip" aria-label="Choose a scene"></select><button id="act" title="Play this character’s scene motion in place">Perform</button><button id="run"></button><input id="time" aria-label="Animation time" type="range" min="0" max="8" step=".001" value="0">
+<button id="speed" title="Change playback speed">1×</button></div></nav><dialog aria-label="The painted plates" id="drawer"><aside><h1>The painted plates</h1><button id="close" aria-label="Close">×</button></aside><h2>People &amp; creatures</h2><section id="cast"></section><h2>Objects &amp; places</h2><section id="props"></section></dialog>
+<div id="loading">The Snow Queen</div><script>/*code*/</script></body></html>

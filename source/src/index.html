@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>The Snow Queen · Northern Lights</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Turn the pages of Andersen’s tale, step inside 40 animated miniatures and shake the snow from the sky.">
+<meta name="theme-color" content="#0c2030">
+<style>
+/*fonts*/
+:root{color-scheme:dark;--light:#fbf2db;--gold:#ebc888;--edge:#e7cc922f;--night:#071826;--glass:linear-gradient(145deg,#153041f2,#071624f7);--bleed:max(12px,env(safe-area-inset-bottom))}
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;background:var(--night);font:18px story,Georgia,serif;color:var(--light)}
+#scene{display:block;width:100%;height:100dvh;cursor:pointer;touch-action:none}
+.zoomed #scene{cursor:grab}.zoomed #scene:active{cursor:grabbing}
+button,a{border:none;background:none;color:inherit;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;font:inherit;padding:0 14px;min-height:44px;transition:background .24s,color .24s,transform .24s;border-radius:22px;white-space:nowrap}
+button:disabled{opacity:.42;cursor:default}
+button:hover:not(:disabled),a:hover{color:white;background:#b6ddf322}
+button:active:not(:disabled){transform:scale(.95)}
+:focus-visible{outline:2px solid #e3ac50;outline-offset:3px}
+[hidden]{display:none!important}
+svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none;pointer-events:none}
+header,footer{position:fixed;left:0;right:0;display:flex;align-items:center;pointer-events:none;transition:opacity .54s;padding:16px max(24px,env(safe-area-inset-left))}
+header{top:0;justify-content:space-between;background:linear-gradient(#03091977,transparent);padding-top:max(16px,env(safe-area-inset-top))}
+footer{bottom:0;justify-content:center;background:linear-gradient(transparent,#020b16b5);padding-bottom:max(17px,var(--bleed))}
+.group,#start{pointer-events:auto;display:flex;align-items:center}
+.group,.secondary{border-radius:32px;box-shadow:0 4px 24px #0910184a,inset 0 1px #faedcd13;border:1px solid #e7ca8f55;background:var(--glass)}
+.group{padding:3px}
+header svg,#nav svg{color:var(--gold)}
+#imprint,.eyebrow,#folio,.part{font:13px story;letter-spacing:.21em;text-transform:uppercase;color:var(--gold)}
+#imprint{position:absolute;left:50%;transform:translateX(-50%);text-shadow:0 1px 7px #000;white-space:nowrap}
+.opened #imprint{display:none}
+#start{gap:12px}
+.primary{background:linear-gradient(#ffedc7,#e7bc70);color:#271d1b;box-shadow:0 4px 34px #25120859,inset 0 0 0 3px #efd096,inset 0 0 0 4px #6a361751}
+.primary:hover:not(:disabled){color:#191218;background:#ffe9b7}
+#start button{padding:2px 26px;height:53px;border-radius:30px;font-size:20px}
+#nav{gap:3px}
+#nav .rule,header .rule{height:20px;border-left:1px solid var(--edge);margin:0 4px}
+#counter{font-variant-numeric:tabular-nums;white-space:pre;min-width:73px;text-align:center;color:var(--light)}
+#next,#pause{background:#254356}
+#next svg,#pause svg{color:#ffdfaa}
+#nav button.on{background:#36546a}
+#performance{display:flex;align-items:center;gap:12px}
+#phase{appearance:none;background:transparent;width:clamp(76px,10vw,167px);margin:0 3px;height:35px;cursor:ew-resize;touch-action:none}
+#phase::-webkit-slider-runnable-track{height:3px;background:linear-gradient(to right,var(--gold) var(--played,0%),#93aeb15c var(--played,0%));border-radius:2px}
+#phase::-webkit-slider-thumb{appearance:none;width:11px;height:11px;margin-top:-4px;border-radius:3px;transform:rotate(45deg);background:var(--gold);box-shadow:0 0 12px #f4ba75aa}
+#phase::-moz-range-track{height:3px;background:#93aeb15c}
+#phase::-moz-range-progress,#phase::-moz-range-thumb{background:var(--gold);border:none}
+.away header:not(:has(:focus-visible)):not(:hover),.away footer:not(:has(:focus-visible)):not(:hover){opacity:0}
+dialog{padding:0;width:min(970px,95vw);max-height:88dvh;color:var(--light);background:linear-gradient(145deg,#193446,#061727);border:1px solid #cca77283;border-radius:18px;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#ab8754 transparent;box-shadow:0 30px 110px #0308119c}
+dialog::backdrop{background:#020b13ab;backdrop-filter:blur(10px)}
+dialog[open]{animation:in .35s cubic-bezier(.21,.77,.4,1)}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+h1,h2,p{margin:0;font-weight:400}
+h1{font-size:28px}
+.dismiss{font-size:26px;line-height:1}
+dialog aside{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;padding:12px 23px;background:#0e2636;z-index:1;border-bottom:1px solid var(--edge)}
+#list{padding:0 32px 34px}
+#list section{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+#list h2{grid-column:1/-1;margin:27px 0 5px;font-size:21px;color:var(--gold)}
+#list button{display:block;position:relative;min-height:144px;padding:0;border:1px solid var(--edge);overflow:hidden;background:#091825;border-radius:9px;white-space:normal;line-height:1.05}
+#list button img{display:block;width:100%;aspect-ratio:1.34;object-fit:cover;transition:transform .3s}
+#list button:hover img{transform:scale(1.05)}
+#list button b{position:absolute;left:6px;top:6px;background:#081925eb;color:var(--gold);border-radius:30px;font:14px story;padding:5px 9px}
+#list button span{position:relative;min-height:46px;padding:4px;display:grid;place-items:center;background:#091825}
+#list button.on{border:1px solid #f9cc7a;color:var(--gold)}
+#reader{width:min(620px,92vw);color:#301b1c;background:linear-gradient(130deg,#fff7e6,#ecd6ad);padding:70px clamp(27px,6vw,62px)}
+#reader .dismiss{position:absolute;top:10px;right:12px;color:#8e3927}
+#listen{margin:21px auto 0;display:flex;border:1px solid #8e392766;color:#822c25;padding:0 24px}
+#listen:hover{background:#8e392718}
+mark{color:inherit;background:#ecc15f79;border-radius:3px}
+#reader .eyebrow,#reader h2{text-align:center;color:#8e3927}
+.story h2{font-size:clamp(31px,3.7vw,44px);margin:13px 0}
+.story p{font-size:clamp(22px,2.1vw,29px);line-height:1.34}
+#postcard{width:auto;text-align:center;padding:17px}
+#postcard aside{position:static;padding:0 0 9px;background:none}
+#postcard h1{font:24px story}
+#card{display:block;width:min(39dvh,75vw);margin:12px auto;border:1px solid var(--edge)}
+#postcard button{min-height:40px}
+#cardMode{display:flex;justify-content:center;gap:6px;margin-top:12px}
+#cardMode button{border:1px solid var(--edge);font-size:16px}
+#cardMode .selected{background:#284e63;color:var(--gold)}
+#cardHint{font:16px italic;color:var(--gold);margin:8px 0 11px}
+#preview{width:min(39dvh,75vw);display:block;margin:12px auto}
+#toast{position:fixed;bottom:95px;left:50%;transform:translateX(-50%);padding:9px 18px;white-space:nowrap;background:var(--glass);border-radius:40px;pointer-events:none}
+#mobile{display:none}
+#loading{position:fixed;inset:0;display:grid;place-content:center;text-align:center;font:clamp(23px,4vw,39px) cover,serif;background:radial-gradient(circle,#163a4f,#050e18);z-index:7}
+#loading small{display:block;color:var(--gold);font:18px story;margin:12px}
+#loading i{font:42px story;color:var(--gold);animation:spin 7s infinite linear}
+@keyframes spin{to{transform:rotate(1turn)}}
+@media(max-width:1020px){.extra,#imprint{display:none}#list section{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:790px){.label{display:none}#nav{gap:0}#nav button{padding:0 10px}#list section{grid-template-columns:repeat(3,1fr)}}
+@media(max-aspect-ratio:1/1){
+ body.opened #scene{height:51dvh}
+ body.opened #mobile{display:block;position:fixed;inset:51dvh 0 calc(68px + var(--bleed));padding:19px 7.4% 12px;overflow:auto;background:linear-gradient(#112c3e,#071826);border-top:1px solid #edcf8f6e}
+ #mobile .eyebrow{font-size:11px}
+ #mobile h2{font-size:clamp(25px,3.5dvh,41px);margin:4px 0 7px}
+ #mobile p{font-size:clamp(18px,2.46dvh,28px);line-height:1.26;color:#eee6d5}
+ #mobile{scrollbar-width:thin}
+ #start{flex-wrap:wrap;justify-content:center;max-width:390px;gap:8px}
+ #start button{font-size:17px;height:45px;padding:0 18px}
+}
+@media(max-width:600px){
+ header{padding:max(8px,env(safe-area-inset-top)) 10px 0}
+ footer{padding:6px 7px var(--bleed)}
+ #list{padding:0 14px 28px}#list section{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #folio{display:none}
+ .group{padding:2px}header button,header a{padding:0 10px;min-height:39px}
+ #nav{width:min(100%,440px);justify-content:space-around}
+ #nav .rule,header .rule,#again{display:none}
+ #nav button{padding:0;min-width:34px;height:40px;min-height:40px}
+ #counter{font-size:15px;min-width:51px}
+ #performance{gap:4px;flex:1}
+ #phase{width:100%;min-width:31px}
+}
+@media(max-width:375px){#nav button{min-width:30px}header button,header a{padding:0 8px}#counter{min-width:43px}#performance{gap:0}}
+@media(max-height:575px) and (orientation:landscape){
+ header,footer{padding:5px 10px}
+ header button,header a,#nav button,#start button{min-height:34px;height:34px;font-size:15px}
+ .extra,.label{display:none}
+ #card{width:min(30dvh,75vw)}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<canvas id="scene" aria-label="The Snow Queen. Select the cover to open the book."></canvas>
+<div id="loading" role="status"><i>❄</i>The Snow Queen<small>Preparing the book…</small></div>
+<div id="ui" hidden>
+<header>
+<div class="group"><button id="contents" aria-label="Illustrated contents"><span class="label">Contents</span></button><button id="save"></button></div>
+<span id="imprint">✧ &nbsp; Northern Lights Edition &nbsp; ✧</span>
+<div class="group"><a id="atelier" href="Atelier.html">Atelier ↗</a><span class="rule"></span><button id="sound"></button><button id="full"></button></div>
+</header>
+<section id="mobile" class="story"></section>
+<footer>
+<div id="start"><button class="primary" id="open">Open the book</button><button class="secondary" id="watch">Play the story</button><button class="secondary" id="resume"></button></div>
+<div class="group" id="nav" hidden>
+<button id="prev"></button><span id="counter" aria-live="polite"></span><button id="next"></button><span class="rule"></span>
+<button id="zoom"></button><button id="read"></button><span class="rule"></span>
+<div id="performance"><button id="pause"></button><input id="phase" type="range" min="0" max="10.5" value="0" step=".001" aria-label="Scene time"></div><button id="again"></button><span class="rule"></span><button id="play"></button><button id="shake"></button>
+</div></footer>
+<div id="toast" hidden role="status"></div>
+<dialog id="index" aria-label="Illustrated contents"><aside><h1>Contents</h1><span id="folio">Seven parts &nbsp; · &nbsp; Forty scenes</span><button class="dismiss" aria-label="Close">×</button></aside><div id="list"></div></dialog>
+<dialog id="reader" class="story" aria-label="Large type"><button class="dismiss" aria-label="Close">×</button><article></article><button hidden id="listen" aria-pressed="false">Read aloud</button></dialog>
+<dialog id="postcard" aria-label="Save a postcard"><aside><h1>Scene postcard</h1><button class="dismiss" aria-label="Close">×</button></aside>
+<div id="cardMode" hidden><button id="still">Still image</button><button id="movie">Animated clip</button></div>
+<video id="preview" playsinline loop controls hidden></video>
+<canvas id="card" width="1080" height="1350"></canvas><p id="cardHint"></p><button id="download" class="primary">Save image</button><button id="share">Share</button><button id="link">Copy link</button></dialog>
+</div><script>/*code*/</script></body></html>

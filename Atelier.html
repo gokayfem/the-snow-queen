@@ -1,0 +1,368 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>The Snow Queen · The Painted Atelier</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+@font-face{font-family:story;src:url(assets/story.ttf)}@font-face{font-family:italic;src:url(assets/italic.ttf)}@font-face{font-family:cover;src:url(assets/cover.ttf)}
+*{box-sizing:border-box}
+:root{--paper:#f5eada;--carmine:#8e2c1e;--ink:#442838;--edge:#bc915f80}
+html,body{height:100%;margin:0;background:var(--paper);font:18px story;color:var(--ink)}
+body{display:flex;flex-direction:column;align-items:center;overflow:hidden}
+header,nav,main{display:flex;align-items:center;justify-content:center}
+header,nav{flex-wrap:wrap;gap:6px;width:100%;padding:10px 16px}
+header{justify-content:space-between;border-bottom:1px solid var(--edge)}
+nav{border-top:1px solid var(--edge);padding:14px 12px 18px}main{flex:1;min-height:0;width:100%}
+canvas{height:auto;max-height:100%;width:auto;max-width:100%;object-fit:contain;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}
+button,a{color:var(--carmine);background:none;font:18px story;cursor:pointer;border:1px solid var(--edge);border-radius:3px;text-decoration:none;padding:6px 15px;min-height:36px}
+header button,header a{border-color:transparent}header div{display:flex;align-items:center;gap:8px}header small{font:16px italic}
+button:hover,a:hover,button[aria-pressed=true],button.active{color:var(--paper);background:var(--carmine)}
+input{accent-color:var(--carmine);width:125px} #loading{position:absolute;inset:0;background:var(--paper);text-align:center;padding-top:36vh;font:36px cover;color:var(--carmine)}
+dialog{background:var(--paper);color:var(--ink);width:min(1240px,95%);max-height:91dvh;overflow:auto;border:1px solid var(--edge);padding:0 30px 38px}
+dialog::backdrop{background:#35172695}
+aside{position:sticky;top:0;background:var(--paper);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--edge);z-index:5}
+h1,h2{font:32px story;font-weight:normal;color:var(--carmine);margin:18px 0}
+h2{font:24px italic}
+section{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:8px}
+section button{width:100%;padding:10px 4px 7px;display:flex;align-items:center;flex-direction:column;font:17px/1.06 story;gap:9px;min-height:186px}
+section button canvas{height:125px;width:100%;pointer-events:none}
+@media(max-width:780px),(max-height:620px){header,nav{padding:7px 3px;gap:3px}button,a{font:16px story;padding:6px 8px;min-height:32px}header div{gap:0}input{width:88px}dialog{padding:0 14px 20px}section{grid-template-columns:repeat(auto-fill,minmax(106px,1fr))}section button{font-size:15px}}
+@media(max-width:460px){header small{display:none}header button,header a{font-size:16px}nav{padding-bottom:16px}}
+
+:root{--night:#0c2535;--cream:#f8edce;--gold:#f1cc85}
+body{height:100dvh;background:radial-gradient(ellipse,#f8f0e2,#f1e5d3)}
+main{overflow:hidden}
+header,nav{background:var(--night);color:var(--cream);border-color:#bd9255}
+nav{gap:12px;padding:13px 10px max(15px,env(safe-area-inset-bottom))}
+nav div{display:flex;align-items:center;justify-content:center;gap:0;padding:2px;border:1px solid #efca8144;border-radius:30px}
+button,a,select{transition:background .25s,color .25s}
+nav button,header button,header a,select{color:var(--cream);font:17px story;border:none;border-radius:21px;min-height:38px;padding:0 13px}
+select{background:var(--night);width:154px;color:var(--gold);cursor:pointer}
+nav button[aria-pressed=true],nav button:hover,header button:hover,header a:hover{background:#294b61;color:#ffe0a4}
+nav button:disabled{opacity:.46;cursor:default}
+:focus-visible{outline:2px solid #c79234;outline-offset:1px}
+header small{font:17px story;letter-spacing:.05em}
+header a{display:inline-flex;align-items:center}
+header div{position:absolute;left:50%;transform:translateX(-50%)}
+#act,#gesture.perform{background:#eed091;color:#261d14}
+#act[aria-pressed=true]{background:#315064;color:#ffe1a2}
+#time{width:102px;accent-color:var(--gold);cursor:ew-resize;touch-action:none}
+#run{font:13px sans-serif;color:var(--gold);min-width:36px}
+#speed{font-variant-numeric:tabular-nums}
+#drawer{border-radius:18px;scrollbar-width:thin;overscroll-behavior:contain}
+#drawer::backdrop{background:#061421ac;backdrop-filter:blur(10px)}
+#drawer button{border-radius:9px}
+@media(max-width:780px),(max-height:630px){
+ header,nav{padding:6px 2px;gap:4px}nav button,header a,header button,select{padding:0 8px;font-size:16px;min-height:31px}
+ select{width:120px}#time{width:71px}
+}
+@media(max-width:600px){
+ nav{padding:7px 3px max(10px,env(safe-area-inset-bottom))}
+ nav div{width:min(99%,410px);justify-content:space-evenly}
+ nav button{min-height:37px}
+ #perform{flex-wrap:wrap}
+ #time{width:52px}select{width:88px}#perform button{padding:0 6px}#run{min-width:28px}
+ header small{display:block;font-size:14px}header div{position:static;transform:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none}}
+.opened .film-link{display:none}</style><link rel="icon" href="data:,"><meta name="twitter:card" content="summary_large_image"><meta property="og:title" content="The Snow Queen · Northern Lights"><meta property="og:image" content="https://gokayfem.github.io/the-snow-queen/cover.jpg"></head><body>
+<header><button id="index">All 43 plates</button><div><button id="prev" aria-label="Previous">←</button><small id="count"></small><button id="next" aria-label="Next">→</button></div><a id="sceneLink" href="The-Snow-Queen.html">See in book ↗</a></header>
+<main><canvas id="app" aria-label="Drag to rotate the painted model"></canvas></main>
+<nav>
+<div><button id="sheet">Four views</button><button id="front">Front</button><button id="profile">Profile</button><button id="back">Back</button><button id="turn">Turn</button></div><div><button id="zoom">Detail</button><button id="clay">Plaster</button><button id="compare" aria-pressed="true">Compare</button><button id="gesture">Motion</button></div><div id="perform"><select id="clip" aria-label="Choose a scene"></select><button id="act" title="Play this character’s scene motion in place">Perform</button><button id="run"></button><input id="time" aria-label="Animation time" type="range" min="0" max="8" step=".001" value="0">
+<button id="speed" title="Change playback speed">1×</button></div></nav><dialog aria-label="The painted plates" id="drawer"><aside><h1>The painted plates</h1><button id="close" aria-label="Close">×</button></aside><h2>People &amp; creatures</h2><section id="cast"></section><h2>Objects &amp; places</h2><section id="props"></section></dialog>
+<div id="loading">The Snow Queen</div><script>window.plates={"gerda":{"key":"gerda","width":0.48854262144821264,"depth":0.426,"atlas":[3584,2016],"rects":[[1205,358,533,1091],[1762,386,448,1065],[2227,355,521,1099]],"title":"Gerda","src":"assets/gerda.webp"},"kay":{"key":"kay","rects":[[6,6,459,1075],[559,14,349,1076],[998,5,470,1074]],"atlas":[1473,1095],"width":0.42697674418604653,"depth":0.3243494423791822,"right":true,"title":"Kay","src":"assets/kay.webp"},"queen":{"key":"queen","rects":[[5,6,542,1155],[622,14,361,1147],[1003,9,549,1168]],"atlas":[1557,1182],"width":0.4692640692640693,"depth":0.281,"right":false,"title":"The Snow Queen","src":"assets/queen.webp"},"wizard":{"key":"wizard","rects":[[6,7,529,1129],[555,18,462,1120],[971,5,545,1130]],"atlas":[1521,1143],"width":0.4685562444641275,"depth":0.36,"right":false,"title":"The Magician","src":"assets/wizard.webp"},"robber":{"key":"robber","rects":[[5,13,375,1103],[481,13,480,1107],[981,5,464,1111]],"atlas":[1450,1125],"width":0.3399818676337262,"depth":0.315,"right":false,"title":"The Robber Girl","src":"assets/robber.webp"},"old":{"key":"old","rects":[[5,13,533,1053],[565,6,462,1057],[1057,10,530,1048]],"atlas":[1592,1071],"width":0.5061728395061729,"depth":0.4370860927152318,"right":true,"title":"The Gardener","src":"assets/old.webp"},"princess":{"key":"princess","rects":[[6,7,483,1130],[524,8,459,1130],[1001,6,502,1131]],"atlas":[1508,1143],"width":0.42743362831858406,"depth":0.4061946902654867,"right":false,"title":"The Princess","src":"assets/princess.webp"},"prince":{"key":"prince","rects":[[5,6,557,1102],[651,7,198,1102],[944,10,582,1097]],"atlas":[1531,1114],"width":0.5054446460980037,"depth":0.195,"right":false,"title":"The Prince","src":"assets/prince.webp"},"lap":{"key":"lap","rects":[[6,12,530,1050],[569,32,446,1033],[1030,6,548,1056]],"atlas":[1583,1070],"width":0.5047619047619047,"depth":0.4317521781219748,"right":false,"title":"The Woman of Lapland","src":"assets/lap.webp"},"finn":{"key":"finn","rects":[[6,11,499,1096],[563,27,430,1080],[1007,5,540,1102]],"atlas":[1552,1112],"width":0.4552919708029197,"depth":0.39814814814814814,"right":false,"title":"The Woman of Finland","src":"assets/finn.webp"},"pupil":{"key":"pupil","rects":[[6,6,502,1018],[502,54,447,972],[1039,6,499,1018]],"atlas":[1543,1031],"width":0.4931237721021611,"depth":0.314,"right":true,"title":"The Apprentice","src":"assets/pupil.webp"},"stag":{"key":"stag","rects":[[407,15,741,1067],[5,6,360,1078],[1178,6,370,1075]],"atlas":[1553,1089],"width":0.6944704779756327,"depth":0.287,"right":true,"title":"The Reindeer","src":"assets/stag.webp"},"horse":{"key":"horse","rects":[[410,27,802,1046],[6,5,399,1065],[1219,5,323,1063]],"atlas":[1547,1078],"width":0.7667304015296367,"depth":0.31,"right":false,"title":"The Horse","src":"assets/horse.webp"},"crow":{"key":"crow","rects":[[470,38,706,1059],[5,6,481,1085],[1138,10,484,1106]],"atlas":[1627,1121],"width":0.6666666666666666,"depth":0.392,"right":false,"title":"The Crow","src":"assets/crow.webp"},"pigeon":{"key":"pigeon","rects":[[426,9,569,921],[6,6,449,923],[1066,7,417,955]],"atlas":[1488,967],"width":0.6178067318132465,"depth":0.395,"right":true,"title":"The Wood Pigeon","src":"assets/pigeon.webp"},"guard":{"key":"guard","rects":[[6,7,538,1078],[584,12,382,1074],[990,6,533,1071]],"atlas":[1528,1091],"width":0.49907235621521334,"depth":0.21,"right":false,"title":"The Frost Guard","src":"assets/guard.webp"},"angel":{"key":"angel","rects":[[5,17,577,1083],[599,6,423,1091],[1026,15,625,1079]],"atlas":[1656,1105],"width":0.5327793167128347,"depth":0.295,"right":true,"title":"The Little Angel","src":"assets/angel.webp"},"glass":{"key":"glass","rects":[[6,5,1069,1521],[1369,7,340,1511],[1998,8,1063,1516]],"atlas":[3066,1531],"width":0.702827087442472,"depth":0.15,"right":false,"title":"The Crooked Glass","src":"assets/glass.webp"},"sleigh":{"key":"sleigh","rects":[[5,31,1249,698],[1341,6,600,719],[2016,37,1290,693]],"atlas":[3311,735],"width":1.7893982808022924,"depth":0.8344923504867872,"right":false,"title":"The Silver Sleigh","src":"assets/sleigh.webp"},"coach":{"key":"coach","rects":[[5,5,1255,1074],[1332,5,639,1079],[2049,5,1257,1077]],"atlas":[3311,1089],"width":1.1685288640595903,"depth":0.55,"right":false,"title":"The Golden Coach","src":"assets/coach.webp"},"bloom":{"key":"bloom","rects":[[6,52,1181,1113],[1270,6,777,1196],[2034,54,1169,1116]],"atlas":[3208,1207],"width":1.0610961365678346,"depth":0.66,"right":false,"title":"The Rose","src":"assets/bloom.webp"},"house":{"key":"house","rects":[[5,7,1307,1505],[1406,5,647,1500],[2088,38,1250,1474]],"atlas":[3343,1517],"width":0.86843853820598,"depth":0.43133333333333335,"right":false,"title":"The Rose Cottage","src":"assets/house.webp"},"snow":{"key":"snow","rects":[[5,8,1155,1422],[1254,6,695,1411],[2033,19,1164,1412]],"atlas":[3202,1436],"width":0.8122362869198312,"depth":0.49255846917080087,"right":false,"title":"The Winter House","src":"assets/snow.webp"},"palace":{"key":"palace","rects":[[6,5,1163,1277],[1322,6,594,1286],[2085,23,1148,1274]],"atlas":[3238,1302],"width":0.9107282693813625,"depth":0.4618973561430793,"right":false,"title":"The Palace","src":"assets/palace.webp"},"fir":{"key":"fir","rects":[[5,6,1137,1541],[1191,15,897,1526],[2135,13,1157,1534]],"atlas":[3297,1552],"width":0.7378325762491889,"depth":0.65,"right":false,"title":"The Snow Fir","src":"assets/fir.webp"},"pine":{"key":"pine","rects":[[5,6,1207,1563],[1244,10,887,1555],[2164,6,1218,1563]],"atlas":[3387,1574],"width":0.7722328854766475,"depth":0.66,"right":false,"title":"The Fir","src":"assets/pine.webp"},"lamp":{"key":"lamp","rects":[[6,8,987,1486],[1149,14,879,1486],[2165,6,989,1493]],"atlas":[3159,1505],"width":0.6641991924629879,"depth":0.5915208613728129,"right":false,"title":"The Lantern","src":"assets/lamp.webp"},"flake":{"key":"flake","rects":[[5,7,1239,1395],[1454,11,351,1390],[2000,5,1251,1398]],"atlas":[3256,1408],"width":0.8881720430107527,"depth":0.092,"right":false,"title":"A White Bee","src":"assets/flake.webp"},"crystal":{"key":"crystal","rects":[[6,10,1165,1525],[1245,8,804,1526],[2128,6,1178,1538]],"atlas":[3311,1549],"width":0.7639344262295082,"depth":0.526867627785059,"right":false,"title":"The Ice Throne","src":"assets/crystal.webp"},"shoe":{"key":"shoe","rects":[[5,27,1129,1028],[1320,6,506,1078],[2011,24,1128,1031]],"atlas":[3144,1089],"width":1.0982490272373542,"depth":0.46938775510204084,"right":false,"title":"The Red Shoe","src":"assets/shoe.webp"},"boat":{"key":"boat","rects":[[6,103,1350,508],[1421,5,514,656],[1990,102,1363,511]],"atlas":[3358,666],"width":2.65748031496063,"depth":0.78,"right":false,"title":"The River Boat","src":"assets/boat.webp"},"gate":{"key":"gate","rects":[[5,6,1429,1522],[1501,11,347,1543],[1922,6,1432,1529]],"atlas":[3359,1559],"width":0.9388961892247043,"depth":0.142,"right":false,"title":"The Garden Gate","src":"assets/gate.webp"},"stove":{"key":"stove","rects":[[6,6,959,1448],[1174,5,732,1462],[2098,5,958,1449]],"atlas":[3061,1472],"width":0.662292817679558,"depth":0.5006839945280438,"right":false,"title":"The Hearth","src":"assets/stove.webp"},"comb":{"key":"comb","rects":[[5,9,1221,981],[1398,13,257,978],[1854,6,1215,987]],"atlas":[3074,998],"width":1.2446483180428134,"depth":0.128,"right":false,"title":"The Golden Comb","src":"assets/comb.webp"},"fish":{"key":"fish","rects":[[5,188,1376,578],[1452,5,360,1161],[1891,189,1409,572]],"atlas":[3305,1171],"width":2.3806228373702423,"depth":0.35,"right":false,"title":"A Letter on a Fish","src":"assets/fish.webp"},"pot":{"key":"pot","rects":[[6,8,1029,1149],[1165,11,875,1147],[2159,6,1021,1150]],"atlas":[3185,1163],"width":0.8955613577023499,"depth":0.7628596338273758,"right":false,"title":"The Soup Pot","src":"assets/pot.webp"},"sled":{"key":"sled","rects":[[5,11,1276,839],[1376,15,607,830],[2077,5,1271,843]],"atlas":[3353,855],"width":1.5208581644815256,"depth":0.7313253012048193,"right":false,"title":"Kay’s Sled","src":"assets/sled.webp"},"lens":{"key":"lens","rects":[[5,6,855,1459],[1255,8,313,1454],[2014,6,869,1463]],"atlas":[2888,1474],"width":0.5860178204249485,"depth":0.115,"right":false,"title":"The Magnifying Glass","src":"assets/lens.webp"},"bed":{"key":"bed","rects":[[5,34,1208,894],[1210,6,894,924],[2145,44,1212,886]],"atlas":[3362,935],"width":1.3512304250559284,"depth":0.88,"right":false,"title":"The Lily Bed","src":"assets/bed.webp"},"knife":{"key":"knife","rects":[[6,7,539,1483],[991,6,211,1485],[1630,6,540,1482]],"atlas":[2175,1496],"width":0.36345246122724206,"depth":0.103,"right":false,"title":"The Robber’s Knife","src":"assets/knife.webp"},"bell":{"key":"bell","rects":[[5,8,1076,1372],[1183,12,850,1364],[2134,5,1089,1375]],"atlas":[3228,1385],"width":0.7842565597667639,"depth":0.6231671554252199,"right":false,"title":"The Town Bell","src":"assets/bell.webp"},"village":{"key":"village","rects":[[5,5,867,1530],[1056,17,725,1517],[1962,7,845,1525]],"atlas":[2812,1540],"width":0.5666666666666667,"depth":0.4779169413315755,"right":false,"title":"The Town House","src":"assets/village.webp"},"bridge":{"key":"bridge","rects":[[6,5,1305,888],[1384,6,596,898],[2050,9,1298,887]],"atlas":[3353,909],"width":1.4695945945945945,"depth":0.47,"right":false,"title":"The Window Box","src":"assets/bridge.webp"}}</script><script src="studio.js"></script></body></html>
+
+<!--Copyright 2017 The EB Garamond Project Authors (https://github.com/octaviopardo/EBGaramond12)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://openfontlicense.org
+
+
+—————————————————————————————-
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+—————————————————————————————-
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting — in part or in whole — any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+Copyright (c) 2012 Natanael Gama (info@ndiscovered.com), with Reserved Font Name 'Cinzel'
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+—————————————————————————————-
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+—————————————————————————————-
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting — in part or in whole — any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+MIT License
+
+Copyright (c) 2026 Gökay Aydoğan
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+MIT License
+
+Copyright (c) 2026 Kevin Ngo
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+MIT License
+
+Copyright (c) 2026 gokayfem
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+The MIT License
+
+Copyright © 2010-2026 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+MIT License
+
+Copyright (c) 2023 Vanilagy
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
